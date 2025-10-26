@@ -1,0 +1,241 @@
+# Route Misuse Scanner Configuration
+# This file controls all aspects of the route scanning behavior
+
+# Loki Configuration
+loki:
+  # Gateway URL for Loki queries
+  gateway_url: "https://loki-gateway-openshift-monitoring.apps.example.com"
+  
+  # Loki tenant (default: network)
+  tenant: "network"
+  
+  # Authentication method and credentials
+  auth:
+    method: "cookie"  # Options: cookie, token, basic
+    cookie: ""  # Cookie header value (e.g., 'observatorium_network=...; ...')
+    token: ""  # Bearer token for token auth
+    username: ""  # Username for basic auth
+    password: ""  # Password for basic auth
+  
+  # Connection settings
+  timeout: 30  # seconds
+  insecure: false  # Skip TLS verification
+  retry_attempts: 3
+  retry_delay: 1  # seconds
+
+# Pattern Matching Rules
+patterns:
+  # Route patterns to detect
+  route_patterns:
+    # Primary apps domain pattern
+    apps_domain: "*.apps.{domain}"
+    
+    # Additional patterns to detect
+    additional_patterns:
+      - "*.apps.{domain}"
+      - "https://*.apps.{domain}"
+      - "http://*.apps.{domain}"
+    
+    # Custom regex patterns (will be compiled as-is)
+    custom_regex:
+      - "(?:https?://)?([A-Za-z0-9.-]+\\.apps\\.[A-Za-z0-9.-]+)(?::\\d+)?[^\\s\"')]*"
+  
+  # Allowed patterns (these will NOT be flagged as violations)
+  allowed_patterns:
+    - "*.internal.{domain}"
+    - "*.cluster.local"
+    - "localhost"
+    - "127.0.0.1"
+  
+  # Blocked patterns (these will ALWAYS be flagged as violations)
+  blocked_patterns:
+    - "*.apps.{domain}"
+    - "https://*.apps.{domain}"
+
+# Scope Rules
+scope:
+  # Namespace filtering
+  namespaces:
+    # Include specific namespaces (empty = all)
+    include: []
+    
+    # Exclude specific namespaces
+    exclude:
+      - "kube-system"
+      - "openshift-*"
+      - "default"
+    
+    # Use 'all' to scan all namespaces
+    mode: "all"  # Options: all, include, exclude
+  
+  # Deployment filtering
+  deployments:
+    # Include specific deployments (empty = all)
+    include: []
+    
+    # Exclude specific deployments
+    exclude: []
+    
+    # Filter by labels
+    label_selectors:
+      # Only scan deployments with these labels
+      include: {}
+      # Skip deployments with these labels
+      exclude: {}
+
+# Scanning Rules
+scanning:
+  # Resources to scan
+  resources:
+    deployments: true
+    configmaps: true
+    secrets: true
+    services: false
+    routes: false
+  
+  # Secret scanning settings
+  secrets:
+    max_size_bytes: 65536
+    decode_base64: true
+    decode_nested_base64: true
+    printable_threshold: 0.80
+  
+  # Container scanning
+  containers:
+    scan_env_vars: true
+    scan_args: true
+    scan_commands: true
+    scan_volumes: true
+
+# Flow Analysis
+flow_analysis:
+  # VIP (Virtual IP) filtering
+  vip:
+    # Required VIP to filter flows
+    required: ""  # Must be set via CLI or config
+    
+    # VIP patterns to match
+    patterns:
+      - "{vip}"
+      - "{vip}:*"
+  
+  # Time range for flow analysis
+  time_range: 600  # seconds back
+  
+  # Query limits
+  limit: 10000  # max rows from Loki
+  
+  # Flow filtering
+  filters:
+    # Minimum flow count to consider
+    min_flows: 1
+    
+    # DstAddr patterns to include
+    dstaddr_patterns:
+      - "{vip}"
+    
+    # DstAddr patterns to exclude
+    dstaddr_exclude: []
+
+# Severity Levels
+severity:
+  # Severity classification rules
+  levels:
+    critical:
+      # Hardcoded routes in production configs
+      - "FOUND_IN_CONFIG"
+      - "HARDCODED_IN_SECRET"
+    
+    warning:
+      # Likely hardcoded but not confirmed
+      - "LIKELY_HARDCODED"
+      - "SUSPICIOUS_PATTERN"
+    
+    info:
+      # Informational findings
+      - "FOUND_IN_LOGS"
+      - "PATTERN_DETECTED"
+  
+  # Severity thresholds
+  thresholds:
+    critical_count: 1
+    warning_count: 3
+    info_count: 10
+
+# Output Settings
+output:
+  # Report format
+  format: "json"  # Options: json, yaml, csv
+  
+  # Output file settings
+  files:
+    # Output directory
+    directory: "."
+    
+    # File naming pattern
+    pattern: "route_audit_{namespace}_{timestamp}.{format}"
+    
+    # Include timestamp in filename
+    include_timestamp: true
+  
+  # Console output
+  console:
+    # Verbosity level
+    verbose: true
+    
+    # Show progress indicators
+    show_progress: true
+    
+    # Show summary statistics
+    show_summary: true
+    
+    # Dump first N records for debugging
+    dump_first_n: 0
+  
+  # Report content
+  content:
+    # Include raw flow data
+    include_flows: false
+    
+    # Include pattern matches
+    include_matches: true
+    
+    # Include context snippets
+    include_context: true
+    
+    # Context window size
+    context_window: 80
+
+# Advanced Settings
+advanced:
+  # Regex compilation flags
+  regex_flags:
+    case_insensitive: false
+    multiline: false
+    dotall: false
+  
+  # Performance settings
+  performance:
+    # Parallel processing
+    parallel_processing: true
+    max_workers: 4
+    
+    # Batch sizes
+    batch_size: 100
+    
+    # Memory limits
+    max_memory_mb: 512
+  
+  # Debugging
+  debug:
+    # Enable debug logging
+    enabled: false
+    
+    # Log level
+    level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+    
+    # Save intermediate results
+    save_intermediate: false
+    
+    # Intermediate results directory
+    intermediate_dir: "./debug"

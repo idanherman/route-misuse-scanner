@@ -1,0 +1,78 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "test-deployment",
+    "namespace": "test-namespace",
+    "labels": {
+      "app": "test-app"
+    }
+  },
+  "spec": {
+    "replicas": 1,
+    "selector": {
+      "matchLabels": {
+        "app": "test-app"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "test-app"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "test-container",
+            "image": "nginx:latest",
+            "env": [
+              {
+                "name": "API_URL",
+                "value": "https://myapp.apps.example.com/api"
+              },
+              {
+                "name": "DATABASE_URL",
+                "value": "postgresql://db.internal.example.com:5432/mydb"
+              }
+            ],
+            "args": [
+              "--server-url=https://api.apps.example.com"
+            ],
+            "command": [
+              "nginx",
+              "-g",
+              "daemon off;"
+            ],
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "test-configmap"
+                }
+              },
+              {
+                "secretRef": {
+                  "name": "test-secret"
+                }
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "config-volume",
+            "configMap": {
+              "name": "test-configmap"
+            }
+          },
+          {
+            "name": "secret-volume",
+            "secret": {
+              "secretName": "test-secret"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

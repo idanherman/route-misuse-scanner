@@ -1,0 +1,146 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "streams",
+    "result": [
+      {
+        "stream": {
+          "DstK8S_Namespace": "test-namespace",
+          "DstK8S_OwnerName": "test-deployment",
+          "DstK8S_Type": "Pod",
+          "FlowDirection": "0",
+          "K8S_FlowLayer": "app",
+          "SrcK8S_Namespace": "test-namespace",
+          "SrcK8S_OwnerName": "test-deployment",
+          "SrcK8S_Type": "Pod",
+          "app": "netobserv-flowcollector"
+        },
+        "values": [
+          [
+            "1640995200000000000",
+            "{\"SrcK8S_Namespace\":\"test-namespace\",\"SrcK8S_OwnerName\":\"test-deployment\",\"SrcK8S_Name\":\"test-pod-123\",\"DstK8S_Namespace\":\"test-namespace\",\"DstK8S_OwnerName\":\"test-deployment\",\"DstK8S_Name\":\"test-pod-456\",\"DstAddr\":\"10.0.0.1\",\"SrcAddr\":\"10.0.0.2\",\"DstPort\":443,\"SrcPort\":8080,\"Proto\":6,\"Bytes\":90,\"Packets\":1,\"TimeFlowStartMs\":1640995200000,\"TimeFlowEndMs\":1640995201000,\"TimeReceived\":1640995201,\"DstK8S_OwnerType\":\"Deployment\",\"SrcK8S_OwnerType\":\"Deployment\",\"DstSubnetLabel\":\"Pods\",\"SrcSubnetLabel\":\"Pods\",\"DstK8S_NetworkName\":\"primary\",\"SrcK8S_NetworkName\":\"primary\",\"Flags\":16,\"Etype\":2048,\"Dscp\":0,\"TimeFlowRttNs\":10000,\"DnsErrno\":0}"
+          ],
+          [
+            "1640995201000000000",
+            "{\"SrcK8S_Namespace\":\"test-namespace\",\"SrcK8S_OwnerName\":\"test-deployment\",\"SrcK8S_Name\":\"test-pod-123\",\"DstK8S_Namespace\":\"external\",\"DstK8S_OwnerName\":\"\",\"DstK8S_Name\":\"\",\"DstAddr\":\"myapp.apps.example.com\",\"SrcAddr\":\"10.0.0.2\",\"DstPort\":443,\"SrcPort\":8080,\"Proto\":6,\"Bytes\":150,\"Packets\":2,\"TimeFlowStartMs\":1640995201000,\"TimeFlowEndMs\":1640995202000,\"TimeReceived\":1640995202,\"DstK8S_OwnerType\":\"\",\"SrcK8S_OwnerType\":\"Deployment\",\"DstSubnetLabel\":\"External\",\"SrcSubnetLabel\":\"Pods\",\"DstK8S_NetworkName\":\"\",\"SrcK8S_NetworkName\":\"primary\",\"Flags\":16,\"Etype\":2048,\"Dscp\":0,\"TimeFlowRttNs\":5000,\"DnsErrno\":0}"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "DstK8S_Namespace": "test-namespace",
+          "DstK8S_OwnerName": "another-deployment",
+          "DstK8S_Type": "Pod",
+          "FlowDirection": "0",
+          "K8S_FlowLayer": "app",
+          "SrcK8S_Namespace": "test-namespace",
+          "SrcK8S_OwnerName": "another-deployment",
+          "SrcK8S_Type": "Pod",
+          "app": "netobserv-flowcollector"
+        },
+        "values": [
+          [
+            "1640995202000000000",
+            "{\"SrcK8S_Namespace\":\"test-namespace\",\"SrcK8S_OwnerName\":\"another-deployment\",\"SrcK8S_Name\":\"another-pod-456\",\"DstK8S_Namespace\":\"test-namespace\",\"DstK8S_OwnerName\":\"another-deployment\",\"DstK8S_Name\":\"another-pod-789\",\"DstAddr\":\"10.0.0.1\",\"SrcAddr\":\"10.0.0.3\",\"DstPort\":443,\"SrcPort\":8080,\"Proto\":6,\"Bytes\":200,\"Packets\":3,\"TimeFlowStartMs\":1640995202000,\"TimeFlowEndMs\":1640995203000,\"TimeReceived\":1640995203,\"DstK8S_OwnerType\":\"Deployment\",\"SrcK8S_OwnerType\":\"Deployment\",\"DstSubnetLabel\":\"Pods\",\"SrcSubnetLabel\":\"Pods\",\"DstK8S_NetworkName\":\"primary\",\"SrcK8S_NetworkName\":\"primary\",\"Flags\":16,\"Etype\":2048,\"Dscp\":0,\"TimeFlowRttNs\":8000,\"DnsErrno\":0}"
+          ]
+        ]
+      }
+    ],
+    "stats": {
+      "summary": {
+        "bytesProcessedPerSecond": 66301823,
+        "linesProcessedPerSecond": 78882,
+        "totalBytesProcessed": 126194483,
+        "totalLinesProcessed": 150140,
+        "execTime": 1.903334,
+        "queueTime": 0,
+        "subqueries": 0,
+        "totalEntriesReturned": 3,
+        "splits": 1,
+        "shards": 0,
+        "totalPostFilterLines": 150140,
+        "totalStructuredMetadataBytesProcessed": 0
+      },
+      "querier": {
+        "store": {
+          "totalChunksRef": 714,
+          "totalChunksDownloaded": 650,
+          "chunksDownloadTime": 1634837893,
+          "chunk": {
+            "headChunkBytes": 0,
+            "headChunkLines": 0,
+            "decompressedBytes": 59761087,
+            "decompressedLines": 71108,
+            "compressedBytes": 21345639,
+            "totalDuplicates": 113,
+            "postFilterLines": 71108,
+            "headChunkStructuredMetadataBytes": 0,
+            "decompressedStructuredMetadataBytes": 0
+          },
+          "chunkRefsFetchTime": 65137374
+        }
+      },
+      "ingester": {
+        "totalReached": 3,
+        "totalChunksMatched": 1289,
+        "totalBatches": 2,
+        "totalLinesSent": 3,
+        "store": {
+          "totalChunksRef": 0,
+          "totalChunksDownloaded": 0,
+          "chunksDownloadTime": 8,
+          "chunk": {
+            "headChunkBytes": 6236191,
+            "headChunkLines": 7676,
+            "decompressedBytes": 60197205,
+            "decompressedLines": 71356,
+            "compressedBytes": 25816134,
+            "totalDuplicates": 0,
+            "postFilterLines": 79032,
+            "headChunkStructuredMetadataBytes": 0,
+            "decompressedStructuredMetadataBytes": 0
+          },
+          "chunkRefsFetchTime": 0
+        }
+      },
+      "cache": {
+        "chunk": {
+          "entriesFound": 412,
+          "entriesRequested": 650,
+          "entriesStored": 238,
+          "bytesReceived": 84725672,
+          "bytesSent": 55964468,
+          "requests": 2,
+          "downloadTime": 291579
+        },
+        "index": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0
+        }
+      },
+      "result": {
+        "entriesFound": 0,
+        "entriesRequested": 0,
+        "entriesStored": 0,
+        "bytesReceived": 0,
+        "bytesSent": 0,
+        "requests": 0,
+        "downloadTime": 0
+      },
+      "statsResult": {
+        "entriesFound": 0,
+        "entriesRequested": 0,
+        "entriesStored": 0,
+        "bytesReceived": 0,
+        "bytesSent": 0,
+        "requests": 0,
+        "downloadTime": 0
+      }
+    }
+  }
+}

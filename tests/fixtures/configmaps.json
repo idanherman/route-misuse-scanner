@@ -1,0 +1,13 @@
+{
+  "apiVersion": "v1",
+  "kind": "ConfigMap",
+  "metadata": {
+    "name": "test-configmap",
+    "namespace": "test-namespace"
+  },
+  "data": {
+    "app.properties": "server.url=https://myapp.apps.example.com\napi.endpoint=https://api.apps.example.com/v1\ninternal.service=http://service.internal.example.com",
+    "nginx.conf": "server {\n    listen 80;\n    location / {\n        proxy_pass https://backend.apps.example.com;\n    }\n}",
+    "config.yaml": "api:\n  base_url: https://api.apps.example.com\n  timeout: 30\ninternal:\n  service_url: http://internal-service.cluster.local"
+  }
+}

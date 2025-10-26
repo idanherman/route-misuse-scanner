@@ -1,0 +1,36 @@
+{
+  "apiVersion": "v1",
+  "kind": "NamespaceList",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "name": "test-namespace",
+        "labels": {
+          "name": "test-namespace"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "name": "another-namespace",
+        "labels": {
+          "name": "another-namespace"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "name": "kube-system",
+        "labels": {
+          "name": "kube-system"
+        }
+      }
+    }
+  ]
+}
